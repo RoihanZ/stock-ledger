@@ -9,13 +9,15 @@ export interface LedgerStore {
 }
 
 const globalForLedger = globalThis as typeof globalThis & {
-  __stockLedgerStore?: LedgerStore;
+  __stockLedgerStore?: Partial<LedgerStore>;
 };
 
-export const db: LedgerStore = globalForLedger.__stockLedgerStore ?? {
-  items: [],
-  movements: [],
-  adjustments: [],
+const existing = globalForLedger.__stockLedgerStore;
+
+export const db: LedgerStore = {
+  items: existing?.items ?? [],
+  movements: existing?.movements ?? [],
+  adjustments: existing?.adjustments ?? [],
 };
 
 if (process.env.NODE_ENV !== "production") {
